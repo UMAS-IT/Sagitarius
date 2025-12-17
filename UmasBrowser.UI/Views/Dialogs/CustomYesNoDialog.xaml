@@ -1,0 +1,78 @@
+﻿<metroDialogs:CustomDialog
+    x:Class="UmasBrowser.UI.Views.Dialogs.CustomYesNoDialog"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:ctrl="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:metroDialogs="clr-namespace:MahApps.Metro.Controls.Dialogs;assembly=MahApps.Metro"
+    xmlns:svgc="http://sharpvectors.codeplex.com/svgc/"
+    HorizontalContentAlignment="Center"
+    VerticalContentAlignment="Center"
+    Background="Transparent">
+    <Border
+        Background="{StaticResource MahApps.Brushes.AccentBase}"
+        BorderBrush="White"
+        BorderThickness="1"
+        CornerRadius="6">
+        <Grid Width="300">
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="auto" />
+                    <ColumnDefinition />
+                </Grid.ColumnDefinitions>
+                <!--<Image
+                    Grid.Column="0"
+                    Width="75"
+                    Margin="5"
+                    VerticalAlignment="Top"
+                    Source="/Resources/nbk.png" />-->
+                <svgc:SvgViewbox
+                    Height="75"
+                    Margin="5"
+                    Source="/Resources/appa.svg" />
+
+                <TextBlock
+                    Grid.Column="1"
+                    Margin="5"
+                    VerticalAlignment="Center"
+                    FontSize="20"
+                    FontWeight="Bold"
+                    Text="{Binding Title}"
+                    TextWrapping="Wrap" />
+            </Grid>
+
+            <TextBlock
+                Grid.Row="1"
+                MaxWidth="300"
+                Margin="5"
+                VerticalAlignment="Center"
+                FontSize="15"
+                Text="{Binding Message}"
+                TextWrapping="Wrap" />
+
+            <StackPanel
+                Grid.Row="2"
+                HorizontalAlignment="Right"
+                Orientation="Horizontal">
+                <Button
+                    Width="80"
+                    Height="30"
+                    Margin="10,10,0,10"
+                    Background="DarkRed"
+                    Command="{Binding YesCommand}"
+                    Content="Yes" />
+                <Button
+                    Width="80"
+                    Height="30"
+                    Margin="10"
+                    Command="{Binding NoCommand}"
+                    Content="No" />
+            </StackPanel>
+
+        </Grid>
+    </Border>
+</metroDialogs:CustomDialog>

@@ -1,0 +1,383 @@
+﻿<Application
+    x:Class="UmasBrowser.UI.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:views="clr-namespace:UmasBrowser.UI.Views"
+    xmlns:vm="clr-namespace:UmasBrowser.UI.ViewModels">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Controls.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Fonts.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MahApps.Metro;component/Styles/Themes/dark.mauve.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <DataTemplate DataType="{x:Type vm:CompanyAppListViewModel}">
+                <views:CompanyAppListView />
+            </DataTemplate>
+
+            <!--  Milky Color Palette Global  -->
+            <SolidColorBrush x:Key="Milky.Primary.Background" Color="#2A2D47" />
+            <SolidColorBrush x:Key="Milky.Surface.Background" Color="#383B57" />
+            <SolidColorBrush x:Key="Milky.Surface.BackgroundHover" Color="#4A4E6B" />
+            <SolidColorBrush x:Key="Milky.Accent.Purple" Color="#7B68EE" />
+            <SolidColorBrush x:Key="Milky.Accent.Blue" Color="#2196F3" />
+            <SolidColorBrush x:Key="Milky.Glass.Border" Color="#1F7B68EE" />
+            <SolidColorBrush x:Key="Milky.Text.Primary" Color="#FFFFFF" />
+            <SolidColorBrush x:Key="Milky.Text.Secondary" Color="#B0BEC5" />
+            <SolidColorBrush x:Key="Milky.Text.Muted" Color="#70B0BEC5" />
+
+            <!--  Gradients  -->
+            <LinearGradientBrush x:Key="Milky.Gradient.PurpleBlue" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Offset="0" Color="#7B68EE" />
+                <GradientStop Offset="1" Color="#2196F3" />
+            </LinearGradientBrush>
+
+            <LinearGradientBrush x:Key="Milky.Gradient.BluePurple" StartPoint="0,0" EndPoint="1,1">
+                <GradientStop Offset="0" Color="#2196F3" />
+                <GradientStop Offset="1" Color="#7B68EE" />
+            </LinearGradientBrush>
+
+            <SolidColorBrush x:Key="MahApps.Brushes.Text" Color="#FFD5D8DF" />
+            <SolidColorBrush x:Key="GlobalBorderColor" Color="#FFD5D8DF" />
+            <SolidColorBrush x:Key="FirstBackground" Color="#FF292F4C" />
+            <SolidColorBrush x:Key="SecondBackground" Color="#FF222743" />
+            <SolidColorBrush x:Key="ThirdBackground" Color="#FF181B34" />
+            <SolidColorBrush x:Key="ButtonBackground" Color="#FF0073EA" />
+            <SolidColorBrush x:Key="EntryBackground" Color="#FF30324E" />
+
+            <Style TargetType="Border">
+                <Setter Property="BorderBrush" Value="#FFD5D8DF" />
+            </Style>
+
+            <Style x:Key="JobDatagridColumnHeaderStyle" TargetType="DataGridColumnHeader">
+                <Setter Property="Background" Value="#2f3349" />
+                <Setter Property="BorderBrush" Value="#495670" />
+                <Setter Property="BorderThickness" Value="0,0,0,1" />
+                <Setter Property="Foreground" Value="#8b8bcc" />
+                <Setter Property="FontSize" Value="12" />
+                <Setter Property="Padding" Value="12,8" />
+                <Setter Property="HorizontalContentAlignment" Value="Left" />
+            </Style>
+
+            <Style
+                x:Key="CustomMenuItemStyle"
+                BasedOn="{StaticResource MahApps.Styles.MenuItem}"
+                TargetType="{x:Type MenuItem}">
+                <Setter Property="Background" Value="{StaticResource EntryBackground}" />
+            </Style>
+
+            <Style
+                x:Key="CBoxStyle"
+                BasedOn="{StaticResource ResourceKey=MahApps.Styles.ComboBox}"
+                TargetType="ComboBox">
+                <Setter Property="mah:TextBoxHelper.UseFloatingWatermark" Value="True" />
+                <Setter Property="mah:TextBoxHelper.SelectAllOnFocus" Value="True" />
+                <Setter Property="Height" Value="35" />
+                <Setter Property="Padding" Value="5,0" />
+                <Setter Property="Background" Value="{StaticResource EntryBackground}" />
+                <Setter Property="BorderBrush" Value="{StaticResource GlobalBorderColor}" />
+                <Setter Property="mah:ControlsHelper.CornerRadius" Value="6" />
+            </Style>
+
+            <Style
+                x:Key="FirstBtnStyle"
+                BasedOn="{StaticResource ResourceKey=MahApps.Styles.Button}"
+                TargetType="Button">
+                <Setter Property="Background" Value="{StaticResource ButtonBackground}" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="Height" Value="35" />
+                <Setter Property="Padding" Value="5,0" />
+            </Style>
+
+            <Style
+                x:Key="SencondBtnStyle"
+                BasedOn="{StaticResource ResourceKey=MahApps.Styles.Button}"
+                TargetType="Button">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="Height" Value="35" />
+                <Setter Property="Padding" Value="5,0" />
+            </Style>
+
+            <Style
+                x:Key="TxtStyle"
+                BasedOn="{StaticResource ResourceKey=MahApps.Styles.TextBox}"
+                TargetType="TextBox">
+                <Setter Property="mah:TextBoxHelper.UseFloatingWatermark" Value="True" />
+                <Setter Property="mah:TextBoxHelper.SelectAllOnFocus" Value="True" />
+                <Setter Property="Margin" Value="1" />
+                <Setter Property="Height" Value="35" />
+                <Setter Property="Padding" Value="4,0" />
+                <Setter Property="Background" Value="{StaticResource EntryBackground}" />
+                <Setter Property="mah:ControlsHelper.CornerRadius" Value="6" />
+
+            </Style>
+
+            <Style
+                x:Key="TblockStyle"
+                BasedOn="{StaticResource ResourceKey=MahApps.Styles.TextBlock}"
+                TargetType="TextBlock">
+                <Setter Property="mah:TextBoxHelper.UseFloatingWatermark" Value="True" />
+                <Setter Property="mah:TextBoxHelper.SelectAllOnFocus" Value="True" />
+                <Setter Property="Margin" Value="1" />
+                <Setter Property="Height" Value="35" />
+                <Setter Property="Padding" Value="4,0" />
+                <Setter Property="Background" Value="{StaticResource EntryBackground}" />
+                <Setter Property="mah:ControlsHelper.CornerRadius" Value="6" />
+
+            </Style>
+
+            <Style
+                x:Key="DGridStyle"
+                BasedOn="{StaticResource ResourceKey=MahApps.Styles.DataGrid}"
+                TargetType="DataGrid">
+                <!--<Setter Property="AlternationCount" Value="1" />-->
+                <!--<Setter Property="AlternatingRowBackground" Value="{StaticResource EntryBackground}" />-->
+                <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
+                <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="RowHeaderWidth" Value="0" />
+                <Setter Property="SelectionMode" Value="Single" />
+                <Setter Property="GridLinesVisibility" Value="All" />
+                <Setter Property="SelectionUnit" Value="FullRow" />
+                <Setter Property="FontWeight" Value="DemiBold" />
+                <Setter Property="AutoGenerateColumns" Value="False" />
+                <Setter Property="CanUserResizeColumns" Value="True" />
+                <Setter Property="CanUserResizeRows" Value="False" />
+                <Setter Property="CanUserDeleteRows" Value="False" />
+                <Setter Property="CanUserAddRows" Value="False" />
+                <Setter Property="CanUserReorderColumns" Value="False" />
+                <Setter Property="Background" Value="Transparent" />
+            </Style>
+
+            <Style
+                x:Key="JobsGroupDataGridStyle"
+                BasedOn="{StaticResource ResourceKey=MahApps.Styles.DataGrid}"
+                TargetType="DataGrid">
+                <Setter Property="HorizontalScrollBarVisibility" Value="Auto" />
+                <Setter Property="VerticalScrollBarVisibility" Value="Auto" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="RowHeaderWidth" Value="0" />
+                <Setter Property="SelectionMode" Value="Single" />
+                <Setter Property="GridLinesVisibility" Value="All" />
+                <Setter Property="SelectionUnit" Value="FullRow" />
+                <Setter Property="FontWeight" Value="DemiBold" />
+                <Setter Property="AutoGenerateColumns" Value="False" />
+                <Setter Property="CanUserResizeColumns" Value="True" />
+                <Setter Property="CanUserResizeRows" Value="False" />
+                <Setter Property="CanUserDeleteRows" Value="False" />
+                <Setter Property="CanUserAddRows" Value="False" />
+                <Setter Property="CanUserReorderColumns" Value="False" />
+                <Setter Property="Background" Value="Transparent" />
+            </Style>
+
+            <Style
+                x:Key="chekboxStyle"
+                BasedOn="{StaticResource MahApps.Styles.CheckBox}"
+                TargetType="CheckBox">
+                <Setter Property="VerticalAlignment" Value="Center" />
+                <Setter Property="VerticalContentAlignment" Value="Center" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="LayoutTransform">
+                    <Setter.Value>
+                        <ScaleTransform ScaleX="1.25" ScaleY="1.25" />
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style
+                x:Key="ColumnHeaderStyle"
+                BasedOn="{StaticResource ResourceKey=MahApps.Styles.DataGridColumnHeader}"
+                TargetType="{x:Type TypeName=DataGridColumnHeader}">
+                <Setter Property="Background" Value="DarkSlateBlue" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="mah:ControlsHelper.ContentCharacterCasing" Value="Normal" />
+            </Style>
+
+            <Style
+                x:Key="ProjectColumHeaderStyle"
+                BasedOn="{StaticResource ResourceKey=MahApps.Styles.DataGridColumnHeader}"
+                TargetType="{x:Type TypeName=DataGridColumnHeader}">
+                <Setter Property="Background" Value="{Binding BackgroundColor}" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="mah:ControlsHelper.ContentCharacterCasing" Value="Normal" />
+            </Style>
+
+            <Style
+                x:Key="RadioButtonStyle"
+                BasedOn="{StaticResource MahApps.Styles.RadioButton}"
+                TargetType="RadioButton">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type RadioButton}">
+                            <BulletDecorator Background="White" Cursor="Hand">
+                                <BulletDecorator.Bullet>
+                                    <Grid Width="16" Height="16">
+                                        <!--  Define size of the Bullet  -->
+                                        <!--  The two borders  -->
+                                        <Border
+                                            Name="RadioOuter"
+                                            Background="Transparent"
+                                            BorderBrush="Gainsboro"
+                                            BorderThickness="2"
+                                            CornerRadius="2" />
+                                        <Border
+                                            Name="RadioMark"
+                                            Margin="4"
+                                            Background="#FFADADAD"
+                                            CornerRadius="0"
+                                            Visibility="Hidden" />
+                                    </Grid>
+                                </BulletDecorator.Bullet>
+                                <!--  Text element  -->
+                                <TextBlock
+                                    Margin="3,1,0,0"
+                                    FontFamily="Calibri"
+                                    FontSize="12"
+                                    Foreground="#FF3E3E3E">
+                                    <ContentPresenter />
+                                </TextBlock>
+                            </BulletDecorator>
+                            <!--  If item is checked, trigger the visibility of the mark  -->
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsChecked" Value="true">
+                                    <!--  If item is checked, trigger the visibility of the mark and change the color of the selected bullet into a darker gray for better highlighting  -->
+                                    <Setter TargetName="RadioMark" Property="Visibility" Value="Visible" />
+                                    <Setter TargetName="RadioOuter" Property="BorderBrush" Value="#FFADADAD" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+
+
+
+            <!--  Modern ScrollBar Thumb Style  -->
+            <Style x:Key="ModernScrollBarThumb" TargetType="{x:Type Thumb}">
+                <Setter Property="OverridesDefaultStyle" Value="true" />
+                <Setter Property="IsTabStop" Value="false" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type Thumb}">
+                            <Border
+                                x:Name="ThumbBorder"
+                                Background="{StaticResource Milky.Accent.Purple}"
+                                BorderThickness="0"
+                                CornerRadius="8"
+                                Opacity="0.8">
+                                <Border.Effect>
+                                    <DropShadowEffect
+                                        BlurRadius="8"
+                                        Opacity="0.3"
+                                        ShadowDepth="0"
+                                        Color="#7B68EE" />
+                                </Border.Effect>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="true">
+                                    <Setter TargetName="ThumbBorder" Property="Background" Value="{StaticResource Milky.Gradient.PurpleBlue}" />
+                                    <Setter TargetName="ThumbBorder" Property="Opacity" Value="1.0" />
+                                </Trigger>
+                                <Trigger Property="IsDragging" Value="true">
+                                    <Setter TargetName="ThumbBorder" Property="Background" Value="{StaticResource Milky.Gradient.BluePurple}" />
+                                    <Setter TargetName="ThumbBorder" Property="Opacity" Value="1.0" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+
+            <!--  Vertical ScrollBar Style  -->
+            <Style x:Key="ModernVerticalScrollBar" TargetType="{x:Type ScrollBar}">
+                <Setter Property="Stylus.IsPressAndHoldEnabled" Value="false" />
+                <Setter Property="Stylus.IsFlicksEnabled" Value="false" />
+                <Setter Property="Width" Value="8" />
+                <Setter Property="Margin" Value="2,0,2,0" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ScrollBar}">
+                            <Grid x:Name="Bg" Background="Transparent">
+                                <Border
+                                    Margin="1"
+                                    Background="{StaticResource Milky.Surface.Background}"
+                                    BorderBrush="{StaticResource Milky.Glass.Border}"
+                                    BorderThickness="1"
+                                    CornerRadius="4"
+                                    Opacity="0.4" />
+                                <Track
+                                    x:Name="PART_Track"
+                                    Margin="1,6,1,6"
+                                    IsDirectionReversed="true">
+                                    <Track.Thumb>
+                                        <Thumb Style="{StaticResource ModernScrollBarThumb}" />
+                                    </Track.Thumb>
+                                </Track>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="true">
+                                    <Setter TargetName="Bg" Property="Opacity" Value="1.0" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+
+            <!--  Modern ScrollViewer Style  -->
+            <Style x:Key="ModernScrollViewer" TargetType="{x:Type ScrollViewer}">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="{x:Type ScrollViewer}">
+                            <Grid x:Name="Grid" Background="{TemplateBinding Background}">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*" />
+                                    <RowDefinition Height="Auto" />
+                                </Grid.RowDefinitions>
+
+                                <!--  Content Area  -->
+                                <ScrollContentPresenter
+                                    x:Name="PART_ScrollContentPresenter"
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    Margin="{TemplateBinding Padding}"
+                                    CanContentScroll="{TemplateBinding CanContentScroll}"
+                                    CanHorizontallyScroll="False"
+                                    CanVerticallyScroll="False"
+                                    Content="{TemplateBinding Content}"
+                                    ContentTemplate="{TemplateBinding ContentTemplate}" />
+
+                                <!--  Vertical ScrollBar  -->
+                                <ScrollBar
+                                    x:Name="PART_VerticalScrollBar"
+                                    Grid.Row="0"
+                                    Grid.Column="1"
+                                    AutomationProperties.AutomationId="VerticalScrollBar"
+                                    Cursor="Arrow"
+                                    Maximum="{TemplateBinding ScrollableHeight}"
+                                    Minimum="0"
+                                    Style="{StaticResource ModernVerticalScrollBar}"
+                                    ViewportSize="{TemplateBinding ViewportHeight}"
+                                    Visibility="{TemplateBinding ComputedVerticalScrollBarVisibility}"
+                                    Value="{Binding VerticalOffset, Mode=OneWay, RelativeSource={RelativeSource TemplatedParent}}" />
+                            </Grid>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style BasedOn="{StaticResource ModernScrollViewer}" TargetType="{x:Type ScrollViewer}" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

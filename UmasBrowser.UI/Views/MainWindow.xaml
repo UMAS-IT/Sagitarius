@@ -1,0 +1,55 @@
+﻿<mah:MetroWindow
+    x:Class="UmasBrowser.UI.Views.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:dialog="clr-namespace:MahApps.Metro.Controls.Dialogs;assembly=MahApps.Metro"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+    xmlns:local="clr-namespace:UmasBrowser.UI"
+    xmlns:mah="http://metro.mahapps.com/winfx/xaml/controls"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:svgc="http://sharpvectors.codeplex.com/svgc/"
+    xmlns:viewModels="clr-namespace:UmasBrowser.UI.ViewModels"
+    xmlns:vm="clr-namespace:UmasBrowser.UI.ViewModels"
+    Title="{Binding Title}"
+    d:DataContext="{d:DesignInstance Type=viewModels:MainWindowViewModel}"
+    d:DesignHeight="600"
+    d:DesignWidth="800"
+    dialog:DialogParticipation.Register="{Binding}"
+    Background="#FF292F4C"
+    OverlayBrush="Transparent"
+    ResizeMode="CanResizeWithGrip"
+    TitleBarHeight="50"
+    TitleCharacterCasing="Normal"
+    WindowButtonCommandsOverlayBehavior="Never"
+    WindowStartupLocation="CenterScreen"
+    WindowState="Maximized"
+    mc:Ignorable="d">
+
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Loaded">
+            <i:InvokeCommandAction Command="{Binding LoadDataCommand}" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+
+    <mah:MetroWindow.LeftWindowCommands>
+        <mah:WindowCommands>
+            <svgc:SvgViewbox
+                Height="40"
+                Margin="5"
+                Source="/Resources/appa.svg" />
+        </mah:WindowCommands>
+    </mah:MetroWindow.LeftWindowCommands>
+
+    <Grid>
+        <svgc:SvgViewbox
+            HorizontalAlignment="Center"
+            VerticalAlignment="Center"
+            Opacity="0.1"
+            Source="/Resources/bg.svg"
+            Stretch="UniformToFill" />
+        <ContentControl Content="{Binding CurrentViewModel}" />
+    </Grid>
+
+</mah:MetroWindow>
